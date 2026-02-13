@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ഫോട്ടോബൂത്ത്</title>
+    <meta
+      name="description"
+      content="Create a high‑quality 4‑photo booth strip with filters and download-ready print layout."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="header">
+        <div class="header-inner">
+          <div class="logo">ഫോട്ടോബൂത്ത്</div>
+        </div>
+        <div class="hero">
+          <div class="hero-text">
+            <h1>Create a simple 4‑photo strip.</h1>
+            <p>
+              Upload four photos, choose the look and frame, then download a
+              single strip that’s ready to share or print.
+            </p>
+            <a class="btn-primary" href="#creator">Start creating</a>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <section id="creator" class="creator">
+          <h2>Build your photo booth strip</h2>
+          <p class="section-subtitle">
+            Upload 4 images, select your filter and format, then export a
+            high‑resolution strip ready for printing or sharing.
+          </p>
+
+          <div class="creator-grid">
+            <div class="upload-panel">
+              <div class="upload-grid">
+                <div class="upload-slot" data-index="0">
+                  <input
+                    type="file"
+                    accept="image/*"
+                    class="file-input"
+                    data-index="0"
+                  />
+                  <div class="upload-placeholder">
+                    <span>1</span>
+                    <p>Click to add photo</p>
+                  </div>
+                  <img class="upload-preview" alt="Preview 1" />
+                </div>
+                <div class="upload-slot" data-index="1">
+                  <input
+                    type="file"
+                    accept="image/*"
+                    class="file-input"
+                    data-index="1"
+                  />
+                  <div class="upload-placeholder">
+                    <span>2</span>
+                    <p>Click to add photo</p>
+                  </div>
+                  <img class="upload-preview" alt="Preview 2" />
+                </div>
+                <div class="upload-slot" data-index="2">
+                  <input
+                    type="file"
+                    accept="image/*"
+                    class="file-input"
+                    data-index="2"
+                  />
+                  <div class="upload-placeholder">
+                    <span>3</span>
+                    <p>Click to add photo</p>
+                  </div>
+                  <img class="upload-preview" alt="Preview 3" />
+                </div>
+                <div class="upload-slot" data-index="3">
+                  <input
+                    type="file"
+                    accept="image/*"
+                    class="file-input"
+                    data-index="3"
+                  />
+                  <div class="upload-placeholder">
+                    <span>4</span>
+                    <p>Click to add photo</p>
+                  </div>
+                  <img class="upload-preview" alt="Preview 4" />
+                </div>
+              </div>
+
+              <div class="controls">
+                <div class="control-row">
+                  <label for="toneSelect">Look</label>
+                  <select id="toneSelect">
+                    <option value="color-soft">Color – soft film</option>
+                    <option value="color-vivid">Color – vivid film</option>
+                    <option value="bw-soft">B&amp;W – soft film</option>
+                    <option value="bw-strong" selected>B&amp;W – strong film</option>
+                  </select>
+                </div>
+
+                <div class="control-row">
+                  <label for="frameSelect">Frame</label>
+                  <select id="frameSelect">
+                    <option value="cream" selected>Classic cream</option>
+                    <option value="cream-tight">Classic cream (tight)</option>
+                    <option value="black">Black film border</option>
+                    <option value="white">Minimal white</option>
+                    <option value="warm">Warm beige</option>
+                  </select>
+                </div>
+
+                <div class="control-row">
+                  <label for="resolutionSelect">Output quality</label>
+                  <select id="resolutionSelect">
+                    <option value="standard">Standard (~860 × 4390)</option>
+                    <option value="high">High (~1200 × 6130)</option>
+                  </select>
+                </div>
+
+                <details class="fine-tune">
+                  <summary>Fine tune strip look</summary>
+                  <div class="slider-grid">
+                    <div class="slider-row">
+                      <label for="exposureSlider">Exposure</label>
+                      <input
+                        id="exposureSlider"
+                        type="range"
+                        min="-40"
+                        max="40"
+                        value="0"
+                      />
+                    </div>
+                    <div class="slider-row">
+                      <label for="tempSlider">Temperature</label>
+                      <input
+                        id="tempSlider"
+                        type="range"
+                        min="-40"
+                        max="40"
+                        value="5"
+                      />
+                    </div>
+                    <div class="slider-row">
+                      <label for="fadeSlider">Fade / Feel</label>
+                      <input
+                        id="fadeSlider"
+                        type="range"
+                        min="-40"
+                        max="40"
+                        value="10"
+                      />
+                    </div>
+                    <div class="slider-row">
+                      <label for="contrastSlider">Contrast</label>
+                      <input
+                        id="contrastSlider"
+                        type="range"
+                        min="-40"
+                        max="40"
+                        value="-10"
+                      />
+                    </div>
+                    <div class="slider-row">
+                      <label for="grainSlider">Grain</label>
+                      <input
+                        id="grainSlider"
+                        type="range"
+                        min="0"
+                        max="40"
+                        value="18"
+                      />
+                    </div>
+                    <div class="slider-row">
+                      <label for="paddingSlider">Inner padding</label>
+                      <input
+                        id="paddingSlider"
+                        type="range"
+                        min="-40"
+                        max="40"
+                        value="-10"
+                      />
+                    </div>
+                    <div class="slider-row">
+                      <label for="frameThicknessSlider">Frame thickness</label>
+                      <input
+                        id="frameThicknessSlider"
+                        type="range"
+                        min="-30"
+                        max="40"
+                        value="0"
+                      />
+                    </div>
+                  </div>
+                </details>
+
+                <button id="generateBtn" class="btn-primary">
+                  Generate strip
+                </button>
+                <p class="hint">
+                  Tip: For the sharpest result when printing, choose
+                  <strong>High</strong> quality.
+                </p>
+                <p id="statusMessage" class="status-message" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <div class="preview-panel">
+              <div class="preview-header">
+                <h3>Preview &amp; download</h3>
+                <button id="downloadBtn" class="btn-secondary" disabled>
+                  Download strip (JPG)
+                </button>
+              </div>
+              <div class="preview-area">
+                <canvas id="stripCanvas" class="strip-canvas"></canvas>
+                <p class="preview-hint">
+                  Your generated photo booth strip will appear here.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Minimal single-page layout; no extra sections needed -->
+      </main>
+
+      <footer class="footer">
+        <p>&copy; <span id="year"></span> ഫോട്ടോബൂത്ത്</p>
+      </footer>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+  </html>
+
