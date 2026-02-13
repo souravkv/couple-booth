@@ -16,20 +16,20 @@
         <div class="header-inner">
           <div class="logo">ഫോട്ടോബൂത്ത്</div>
         </div>
-        <div class="hero">
+        <div class="hero" id="landingHero">
           <div class="hero-text">
             <h1>Create a simple 4‑photo strip.</h1>
             <p>
-              Upload four photos, choose the look and frame, then download a
-              single strip that’s ready to share or print.
+              Step into the booth, add four photos, and get a single strip you
+              can save or print.
             </p>
-            <a class="btn-primary" href="#creator">Start creating</a>
+            <button id="enterBtn" class="btn-primary">enter →</button>
           </div>
         </div>
       </header>
 
       <main>
-        <section id="creator" class="creator">
+        <section id="creator" class="creator hidden-section">
           <h2>Build your photo booth strip</h2>
           <p class="section-subtitle">
             Upload 4 images, select your filter and format, then export a
@@ -199,41 +199,72 @@
                   </div>
                 </details>
 
-                <button id="generateBtn" class="btn-primary">
+                <button id="generateBtn" class="btn-primary full-width">
                   Generate strip
                 </button>
+                <div class="flash-row">
+                  <label for="flashToggle">
+                    <input
+                      id="flashToggle"
+                      type="checkbox"
+                      checked
+                    />
+                    flash effect while developing
+                  </label>
+                </div>
                 <p class="hint">
-                  Tip: For the sharpest result when printing, choose
-                  <strong>High</strong> quality.
+                  Adjust the sliders, then tap <strong>Generate strip</strong> to
+                  update the preview.
                 </p>
                 <p id="statusMessage" class="status-message" aria-live="polite"></p>
-              </div>
-            </div>
-
-            <div class="preview-panel">
-              <div class="preview-header">
-                <h3>Preview &amp; download</h3>
-                <button id="downloadBtn" class="btn-secondary" disabled>
-                  Download strip (JPG)
-                </button>
-              </div>
-              <div class="preview-area">
-                <canvas id="stripCanvas" class="strip-canvas"></canvas>
-                <p class="preview-hint">
-                  Your generated photo booth strip will appear here.
-                </p>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- Minimal single-page layout; no extra sections needed -->
+        <section id="resultView" class="result view hidden-section">
+          <div class="preview-panel">
+            <div class="preview-header">
+              <h3>your photostrip</h3>
+              <span class="preview-note">centered for mobile</span>
+            </div>
+            <div class="preview-area">
+              <canvas id="stripCanvas" class="strip-canvas"></canvas>
+              <p class="preview-hint">
+                Generate the strip, then download, share, or print it.
+              </p>
+            </div>
+            <div class="actions-row">
+              <button id="downloadBtn" class="btn-secondary" disabled>
+                download
+              </button>
+              <button id="shareBtn" class="btn-secondary" disabled>
+                share
+              </button>
+              <button id="printBtn" class="btn-secondary" disabled>
+                print
+              </button>
+              <button id="restartBtn" class="btn-secondary">
+                restart
+              </button>
+            </div>
+          </div>
+        </section>
       </main>
 
       <footer class="footer">
         <p>&copy; <span id="year"></span> ഫോട്ടോബൂത്ത്</p>
       </footer>
     </div>
+
+    <div id="processingOverlay" class="processing-overlay hidden-section">
+      <div class="processing-inner">
+        <div class="processing-strip"></div>
+        <p>developing your strip…</p>
+      </div>
+    </div>
+
+    <div id="flashOverlay" class="flash-overlay"></div>
 
     <script src="./app.js"></script>
   </body>

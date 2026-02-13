@@ -12,9 +12,19 @@ const paddingSlider = document.getElementById('paddingSlider');
 const frameThicknessSlider = document.getElementById('frameThicknessSlider');
 const generateBtn = document.getElementById('generateBtn');
 const downloadBtn = document.getElementById('downloadBtn');
+const shareBtn = document.getElementById('shareBtn');
+const printBtn = document.getElementById('printBtn');
+const restartBtn = document.getElementById('restartBtn');
 const canvas = document.getElementById('stripCanvas');
 const statusMessage = document.getElementById('statusMessage');
 const yearEl = document.getElementById('year');
+const flashToggle = document.getElementById('flashToggle');
+const landingHero = document.getElementById('landingHero');
+const creatorSection = document.getElementById('creator');
+const resultView = document.getElementById('resultView');
+const enterBtn = document.getElementById('enterBtn');
+const processingOverlay = document.getElementById('processingOverlay');
+const flashOverlay = document.getElementById('flashOverlay');
 
 const ctx = canvas.getContext('2d');
 
@@ -107,6 +117,21 @@ const LOOK_PRESETS = {
 if (yearEl) {
   yearEl.textContent = String(new Date().getFullYear());
 }
+
+function showView(view) {
+  if (landingHero) {
+    landingHero.classList.toggle('hidden-section', view !== 'landing');
+  }
+  if (creatorSection) {
+    creatorSection.classList.toggle('hidden-section', view !== 'booth');
+  }
+  if (resultView) {
+    resultView.classList.toggle('hidden-section', view !== 'result');
+  }
+}
+
+// initial view: landing
+showView('landing');
 
 function setStatus(msg, type = 'info') {
   if (!statusMessage) return;
@@ -432,6 +457,8 @@ async function generateStrip(options = {}) {
       setStatus('Strip ready! You can download it now.', 'success');
     }
     downloadBtn.disabled = false;
+    if (shareBtn) shareBtn.disabled = false;
+    if (printBtn) printBtn.disabled = false;
   } catch (err) {
     console.error(err);
     if (!silent) {
@@ -467,13 +494,135 @@ function downloadStrip() {
 }
 
 if (generateBtn) {
-  generateBtn.addEventListener('click', () => {
-    void generateStrip({ silent: false });
+  generateBtn.addEventListener('click', async () => {
+    // validate first so we don't get stuck behind overlay
+    if (!hasAllImages()) {
+      setStatus('Please add all 4 photos before generating the strip.', 'error');
+      return;
+    }
+
+    // optional flash effect
+    if (flashOverlay && (!flashToggle || flashToggle.checked)) {
+      flashOverlay.classList.remove('flash-active');
+      // force reflow so animation can restart
+      // eslint-disable-next-line no-void
+      void flashOverlay.offsetWidth;
+      flashOverlay.classList.add('flash-active');
+    }
+
+    if (processingOverlay) {
+      processingOverlay.classList.remove('hidden-section');
+    }
+
+    try {
+      await generateStrip({ silent: false });
+      if (canvas.width && canvas.height) {
+        showView('result');
+      }
+    } finally {
+      if (processingOverlay) {
+        processingOverlay.classList.add('hidden-section');
+      }
+    }
   });
 }
 
 if (downloadBtn) {
   downloadBtn.addEventListener('click', downloadStrip);
+}
+
+function shareStrip() {
+  if (!canvas.width || !canvas.height) {
+    setStatus('Generate a strip before sharing.', 'error');
+    return;
+  }
+
+  const dataUrl = canvas.toDataURL('image/jpeg', 0.95);
+
+  if (navigator.share && navigator.canShare) {
+    fetch(dataUrl)
+      .then((res) => res.blob())
+      .then((blob) => {
+        const file = new File([blob], 'photostrip.jpg', { type: 'image/jpeg' });
+        if (navigator.canShare({ files: [file] })) {
+          return navigator.share({
+            files: [file],
+            title: 'My photostrip',
+          });
+        }
+        window.open(dataUrl, '_blank');
+        return undefined;
+      })
+      .catch((err) => {
+        console.error(err);
+        window.open(dataUrl, '_blank');
+      });
+  } else {
+    window.open(dataUrl, '_blank');
+  }
+}
+
+function printStrip() {
+  if (!canvas.width || !canvas.height) {
+    setStatus('Generate a strip before printing.', 'error');
+    return;
+  }
+
+  const dataUrl = canvas.toDataURL('image/jpeg', 0.95);
+  const win = window.open('', '_blank');
+  if (!win) return;
+  win.document.write(
+    `<html><head><title>Print strip</title></head><body style="margin:0;display:flex;align-items:center;justify-content:center;background:#f5f5f5;"><img src="${dataUrl}" style="max-width:100%;height:auto;"/></body></html>`,
+  );
+  win.document.close();
+  win.focus();
+  win.print();
+}
+
+function restartStrip() {
+  images.forEach((_, idx) => {
+    images[idx] = null;
+  });
+
+  uploadSlots.forEach((slot) => {
+    slot.classList.remove('has-image');
+    const preview = slot.querySelector('.upload-preview');
+    if (preview) preview.src = '';
+    const input = slot.querySelector('.file-input');
+    if (input) input.value = '';
+  });
+
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  canvas.width = 0;
+  canvas.height = 0;
+
+  if (downloadBtn) downloadBtn.disabled = true;
+  if (shareBtn) shareBtn.disabled = true;
+  if (printBtn) printBtn.disabled = true;
+
+  if (statusMessage) {
+    statusMessage.textContent = '';
+  }
+
+  showView('booth');
+}
+
+if (shareBtn) {
+  shareBtn.addEventListener('click', shareStrip);
+}
+
+if (printBtn) {
+  printBtn.addEventListener('click', printStrip);
+}
+
+if (restartBtn) {
+  restartBtn.addEventListener('click', restartStrip);
+}
+
+if (enterBtn) {
+  enterBtn.addEventListener('click', () => {
+    showView('booth');
+  });
 }
 
 // Fine‑tune controls are applied when the user clicks "Generate strip"
